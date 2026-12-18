@@ -18,11 +18,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Android SDK kur
-        uses: android-actions/setup-android@v3
-
       - name: Gradle'ı kur
         uses: gradle/actions/setup-gradle@v3
+
+      - name: Android SDK lisanslarını kabul et
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+
+      - name: Gerekli SDK paketlerini kur
+        run: |
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager \
+            "platforms;android-34" \
+            "build-tools;34.0.0"
 
       - name: assembleDebug çalıştır
         run: gradle assembleDebug --no-daemon
